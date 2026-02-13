@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #ffd6e0;
+    overflow-x: hidden; /* убираем горизонтальный скролл */
+}
+
+/* Центрированный текст */
+.center {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    pointer-events: none;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(20px, 4vw, 30px);
+   
+}
+
+/* Контейнер фото */
+.photos {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Общие стили фото */
+.photo {
+    position: absolute;
+    width: clamp(110px, 18vw, 200px);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    z-index: 1;
+}
+
+/* Hover */
+.photo:hover {
+    transform: scale(1.15) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* --- DESKTOP (как было) --- */
+.p1  { top: 4%;  left: 10%;  transform: rotate(-8deg); }
+.p2  { top: 4%;  right: 10%; transform: rotate(6deg); }
+.p3  { top: 30%; left: 4%;  transform: rotate(-10deg); }
+.p4  { bottom: 10%; left: 15%; transform: rotate(8deg); }
+.p5  { top: 30%; right: 4%;  transform: rotate(10deg); }
+.p6  { bottom: 10%; right: 15%; transform: rotate(-8deg); }
+.p7  { bottom: 4%; left: 35%; transform: rotate(-6deg); }
+.p8  { bottom: 4%; right: 32%; transform: rotate(6deg); }
+.p9  { top: 4%; left: 32%; transform: rotate(-4deg); }
+.p10 { bottom: 65%; right: 32%; transform: rotate(4deg); }
+
+/* --- TABLET --- */
+@media (max-width: 900px) {
+    .photo {
+        width: clamp(90px, 22vw, 160px);
+    }
+
+    .p4, .p6 {
+        bottom: 5%;
+    }
+
+    .p10 {
+        bottom: 55%;
+    }
+}
+
+/* --- PHONE --- */
+/* --- PHONE --- */
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+.center {
+    position: relative;
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin: 15px 0 0 0;  /* небольшой отступ сверху */
+    padding: 0;
+}
+
+.title {
+    margin: 0;
+    padding: 0;
+}
+
+    .photos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+
+   .photo {
+    position: relative !important;
+
+    /* СБРОС всех смещений */
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    width: 90vw;          /* ширина относительно экрана */
+    max-width: 260px;
+
+    margin: 20px auto;       /* центрирование */
+
+    display: block;
+
+    transform: none !important;
+}
+
+}
+
+
+/* Нижняя ссылка */
+.bottom-right-link {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    color: rgb(132, 132, 132);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.bottom-right-link:hover {
+    color: #333;
+}
